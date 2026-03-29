@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Left Knee Rehabilitation Program</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f3f4f6;min-height:100vh;padding:16px}
+  .container{max-width:720px;margin:0 auto}
+  .header{background:linear-gradient(135deg,#1e3a5f,#2d6a9f);border-radius:12px;padding:20px 24px;margin-bottom:16px;color:#fff}
+  .header-sub{font-size:11px;opacity:.7;letter-spacing:1px;margin-bottom:4px}
+  .header-title{font-size:22px;font-weight:700;margin-bottom:4px}
+  .header-desc{font-size:12px;opacity:.8}
+  .pain-rule{background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:13px}
+  .tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+  .tab{padding:8px 14px;border-radius:8px;border:2px solid #e5e7eb;background:#fff;font-weight:600;font-size:13px;cursor:pointer;transition:all .2s}
+  .phase-card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px 20px;margin-bottom:14px}
+  .phase-header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+  .phase-name{font-size:16px;font-weight:700}
+  .phase-dur{font-size:13px;color:#6b7280;margin-top:2px}
+  .phase-goal{font-size:13px;color:#374151;margin-top:4px}
+  .phase-pct{font-size:22px;font-weight:700;text-align:center}
+  .phase-pct-label{font-size:11px;color:#6b7280}
+  .progress-bar{height:6px;background:#e5e7eb;border-radius:3px;margin-top:12px}
+  .progress-fill{height:6px;border-radius:3px;transition:width .3s}
+  .ex-list{display:flex;flex-direction:column;gap:10px}
+  .ex-card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;transition:all .2s}
+  .ex-card.done{opacity:.7;border-color:#86efac}
+  .ex-row{display:flex;align-items:center;padding:12px 14px;gap:12px;cursor:pointer}
+  .checkbox{width:24px;height:24px;border-radius:6px;border:2px solid #d1d5db;background:#fff;flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s}
+  .checkbox.checked{background:#22c55e;border-color:#22c55e;color:#fff;font-weight:700;font-size:14px}
+  .ex-info{flex:1;min-width:0}
+  .ex-name{font-weight:600;font-size:14px;color:#111827;transition:all .2s}
+  .ex-name.done{text-decoration:line-through;color:#6b7280}
+  .ex-meta{font-size:12px;color:#6b7280;margin-top:2px}
+  .badge{font-size:11px;padding:2px 7px;border-radius:10px;font-weight:500;margin-left:6px}
+  .chevron{color:#9ca3af;font-size:14px;flex-shrink:0}
+  .ex-detail{padding:0 14px 14px 50px;border-top:1px solid #f3f4f6}
+  .ex-notes{font-size:13px;color:#374151;margin:10px 0 6px}
+  .caution{background:#fef2f2;border:1px solid #fca5a5;border-radius:6px;padding:6px 10px;font-size:12px;color:#b91c1c}
+  .section{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px 20px;margin-top:14px}
+  .section-title{font-weight:700;margin-bottom:10px;color:#111827;font-size:15px}
+  .schedule-line{font-size:13px;color:#374151;line-height:1.9}
+  .criteria{background:#f0fdf4;border:1px solid #86efac;border-radius:10px;padding:16px 20px;margin-top:14px}
+  .criteria-title{font-weight:700;margin-bottom:8px;color:#166534;font-size:15px}
+  .criteria ul{font-size:13px;color:#374151;padding-left:18px;line-height:1.9}
+  .footer{margin-top:16px;font-size:11px;color:#9ca3af;text-align:center;padding-bottom:24px}
+  .cat-Strength{background:#dbeafe;color:#1e40af}
+  .cat-Mobility{background:#fef9c3;color:#854d0e}
+  .cat-Flexibility{background:#dcfce7;color:#166534}
+  .cat-Neuromuscular{background:#f3e8ff;color:#6b21a8}
+  .cat-Functional{background:#ffedd5;color:#9a3412}
+  .cat-Cardiovascular{background:#fee2e2;color:#991b1b}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="header-sub">LEFT KNEE REHABILITATION</div>
+    <div class="header-title">Preventive Exercise Program</div>
+    <div class="header-desc">Medial meniscus tear · Patellofemoral chondromalacia · Medial compartment OA · Grade 1 MCL sprain</div>
+  </div>
+  <div class="pain-rule"><strong>⚠️ Pain Rule:</strong> Keep pain ≤ 3/10 during all exercises. If pain exceeds this, reduce range, resistance, or reps. Do not push through medial knee or patellofemoral pain.</div>
+  <div class="tabs" id="tabs"></div>
+  <div id="phase-header" class="phase-card"></div>
+  <div class="ex-list" id="ex-list"></div>
+  <div class="section" id="schedule"></div>
+  <div class="criteria" id="criteria"></div>
+  <div class="footer">This program should be supervised by a physiotherapist. Tick exercises as you complete them each session.</div>
+</div>
+<script>
+const phases=[
+  {id:1,name:"Phase 1 — Foundation",duration:"Weeks 1–3",color:"#3b82f6",
+   goal:"Reduce pain & inflammation, activate inhibited muscles, restore basic ROM",
+   exercises:[
+    {id:"1a",name:"Ankle Pumps & Circles",sets:"2",reps:"20 each direction",freq:"Daily",cat:"Mobility",
+     notes:"Promotes circulation, reduces swelling. Do lying or seated.",caution:""},
+    {id:"1b",name:"Supine Heel Slides",sets:"2",reps:"15",freq:"Daily",cat:"Mobility",
+     notes:"Slide heel toward buttock on a smooth surface. Stop before pain. Restores knee flexion ROM.",caution:"Stop if medial pain >3/10"},
+    {id:"1c",name:"Straight Leg Raise (SLR)",sets:"3",reps:"15",freq:"Daily",cat:"Strength",
+     notes:"Lie flat, tighten quad, raise leg to 45°. Hold 2 sec. Core stays flat. Activates quad without joint loading.",caution:""},
+    {id:"1d",name:"Clamshells",sets:"3",reps:"15 each side",freq:"Daily",cat:"Strength",
+     notes:"Side-lying, knees bent 45°, feet together. Rotate top knee up like a clamshell. Keep pelvis still. Activates glute med.",caution:""},
+    {id:"1e",name:"Terminal Knee Extension (TKE)",sets:"3",reps:"15",freq:"Daily",cat:"Strength",
+     notes:"Loop resistance band behind knee, stand with slight flexion, straighten knee against band. Activates VMO, low patellofemoral load.",caution:""},
+    {id:"1f",name:"Supine Hip Abduction",sets:"3",reps:"15 each side",freq:"Daily",cat:"Strength",
+     notes:"Lie on back, slide leg out to side keeping toes up. Targets glute med with no knee load.",caution:""},
+    {id:"1g",name:"Quad & Hip Flexor Stretch",sets:"2",reps:"Hold 30 sec each",freq:"Daily",cat:"Flexibility",
+     notes:"Standing quad stretch. Gentle lunge position for hip flexor. Reduces anterior knee tension.",caution:"Avoid full knee flexion if pain"},
+    {id:"1h",name:"Calf Stretch",sets:"2",reps:"Hold 30 sec each",freq:"Daily",cat:"Flexibility",
+     notes:"Wall stretch, both straight and bent knee (soleus). Tight calves increase knee load.",caution:""},
+   ],
+   schedule:[
+    "Mon / Wed / Fri — Full Phase 1 circuit (all exercises)",
+    "Tue / Thu / Sat — Stretching & mobility only (1g, 1h)",
+    "Sun — Rest or gentle walking (flat ground only)"
+   ],
+   criteria:[
+    "All Phase 1 exercises pain-free (≤1/10)",
+    "Full passive knee extension achieved",
+    "Flexion to at least 100° without pain",
+    "SLR with good quad control, no lag"
+   ]
+  },
+  {id:2,name:"Phase 2 — Load Introduction",duration:"Weeks 4–7",color:"#8b5cf6",
+   goal:"Progressive closed-chain loading, improve neuromuscular control",
+   exercises:[
+    {id:"2a",name:"Mini Wall Squat (0–45°)",sets:"3",reps:"15",freq:"5×/week",cat:"Strength",
+     notes:"Back against wall, feet hip-width, descend to 45° only. Low patellofemoral load range. Add 2 sec hold at bottom.",caution:"No deeper than 45° — protects meniscus & cartilage"},
+    {id:"2b",name:"Step-Up (Low Step 10–15 cm)",sets:"3",reps:"12 each leg",freq:"5×/week",cat:"Strength",
+     notes:"Step up leading with left leg. Control descent slowly (3 sec). Start with a low step and progress height over weeks.",caution:"Ensure knee tracks over 2nd toe — correct valgus collapse"},
+    {id:"2c",name:"Hip Thrust / Glute Bridge",sets:"3",reps:"15",freq:"5×/week",cat:"Strength",
+     notes:"Lie on back, feet flat, drive hips to ceiling. Hold 2 sec at top. Progress to single-leg. Loads glutes with minimal knee stress.",caution:""},
+    {id:"2d",name:"Side-Lying Hip Abduction with Band",sets:"3",reps:"15 each",freq:"5×/week",cat:"Strength",
+     notes:"Add resistance band above knees. Progress from clamshells. Critical for reducing dynamic valgus.",caution:""},
+    {id:"2e",name:"Lateral Band Walk",sets:"3",reps:"15 steps each direction",freq:"5×/week",cat:"Strength",
+     notes:"Band above knees, slight squat position, step sideways maintaining alignment. Targets glute med & min dynamically.",caution:"Keep knees over toes — no valgus"},
+    {id:"2f",name:"Seated Leg Press (0–60°)",sets:"3",reps:"12",freq:"3×/week",cat:"Strength",
+     notes:"Machine leg press through 60° only. Progressive loading of quads and glutes. Increase weight every 1–2 weeks.",caution:"Do not go past 60° flexion — protects posterior horn meniscus"},
+    {id:"2g",name:"Hamstring Curl",sets:"3",reps:"12",freq:"3×/week",cat:"Strength",
+     notes:"Hamstrings act as knee stabilisers and offload the meniscus. Important for medial compartment protection.",caution:""},
+    {id:"2h",name:"Single-Leg Balance",sets:"3",reps:"Hold 30 sec each",freq:"Daily",cat:"Neuromuscular",
+     notes:"Stand on one leg. Progress: eyes closed → on folded mat → slight knee bend. Trains proprioception — critical after meniscal injury.",caution:""},
+    {id:"2i",name:"IT Band & TFL Stretch",sets:"2",reps:"Hold 30 sec each",freq:"Daily",cat:"Flexibility",
+     notes:"Standing crossover stretch or side-lying. Reduces lateral pull on patella.",caution:""},
+   ],
+   schedule:[
+    "Mon / Wed / Fri — Strength exercises (2a–2g) + balance (2h)",
+    "Tue / Thu — Cycling 20 min (low resistance) + stretching (2i)",
+    "Sat — Full circuit at reduced intensity",
+    "Sun — Rest"
+   ],
+   criteria:[
+    "Mini wall squat to 45° pain-free × 3 sets",
+    "Single-leg balance 30 sec eyes closed",
+    "Step-up with good alignment and no valgus collapse",
+    "Medial knee pain resolved or ≤1/10 at rest"
+   ]
+  },
+  {id:3,name:"Phase 3 — Functional Strength",duration:"Weeks 8–14",color:"#10b981",
+   goal:"Full functional loading, movement retraining, return to hill walking",
+   exercises:[
+    {id:"3a",name:"Bulgarian Split Squat",sets:"3",reps:"10 each leg",freq:"3×/week",cat:"Strength",
+     notes:"Rear foot elevated, front foot forward. Controls descent 3 sec. Unilateral loading with less spinal load than barbell squat.",caution:"Monitor medial knee pain — reduce depth if >3/10"},
+    {id:"3b",name:"Step-Down (Eccentric Control)",sets:"3",reps:"10 each leg",freq:"3×/week",cat:"Functional",
+     notes:"Stand on step, lower non-weight-bearing leg slowly (3–5 sec) until heel nearly touches ground. Directly mimics hill descent mechanics.",caution:"Most specific exercise for downhill walking — master alignment here"},
+    {id:"3c",name:"Heavy Slow Resistance Leg Press (0–90°)",sets:"4",reps:"8",freq:"3×/week",cat:"Strength",
+     notes:"Only progress to 90° if pain-free at 60°. Slow 3-sec descent, 3-sec ascent. Heavy load, low patellofemoral stress.",caution:"Only upgrade from Phase 2 if medial pain resolved"},
+    {id:"3d",name:"Single-Leg Glute Bridge",sets:"3",reps:"12 each",freq:"3×/week",cat:"Strength",
+     notes:"Progress from bilateral. Challenges hip stability and offloads medial compartment.",caution:""},
+    {id:"3e",name:"Romanian Deadlift (RDL)",sets:"3",reps:"10",freq:"3×/week",cat:"Strength",
+     notes:"Hinge at hip, slight knee bend, dumbbells or barbell. Loads posterior chain (glutes, hamstrings) with minimal knee flexion — ideal for this pathology.",caution:""},
+    {id:"3f",name:"Lateral Step-Up (Higher Step)",sets:"3",reps:"10 each",freq:"3×/week",cat:"Strength",
+     notes:"Step up sideways onto 20–25 cm step. Challenges hip abductors and quads simultaneously.",caution:""},
+    {id:"3g",name:"Single-Leg Balance — Perturbation",sets:"3",reps:"30–45 sec each",freq:"Daily",cat:"Neuromuscular",
+     notes:"Balance on one leg while catching/throwing a ball, or on a balance board/BOSU. Advanced proprioception.",caution:""},
+    {id:"3h",name:"Treadmill Incline Walk (−2 to −5%)",sets:"1",reps:"10–15 min",freq:"3×/week",cat:"Functional",
+     notes:"Controlled downhill treadmill walking. Start at lowest grade. Sport-specific rehab for the presenting complaint.",caution:"Only introduce when Phase 2 fully pain-free. Monitor carefully."},
+    {id:"3i",name:"Stationary Cycling",sets:"1",reps:"20–30 min",freq:"3–4×/week",cat:"Cardiovascular",
+     notes:"Low-impact aerobic conditioning. Raise seat height to reduce knee flexion. Excellent for cartilage nutrition via synovial fluid circulation.",caution:"Seat must be high enough — excessive flexion aggravates posterior horn"},
+   ],
+   schedule:[
+    "Mon / Wed / Fri — Strength circuit (3a–3f) + perturbation balance (3g)",
+    "Tue / Thu — Cycling 25–30 min + downhill treadmill (3h, 3i)",
+    "Sat — Outdoor flat walk progressing to gentle hills",
+    "Sun — Rest"
+   ],
+   criteria:[
+    "Step-down controlled (5 sec) without knee valgus",
+    "Downhill treadmill at 5% grade pain-free",
+    "Outdoor hill walking tolerated ≤2/10 pain",
+    "Maintenance program established (3×/week ongoing)"
+   ]
+  }
+];
+
+let activePhase=1;
+const completed={};
+const expanded={};
+
+function getPhase(){return phases.find(p=>p.id===activePhase)}
+
+function render(){
+  const p=getPhase();
+  // Tabs
+  document.getElementById("tabs").innerHTML=phases.map(ph=>`
+    <button class="tab" onclick="setPhase(${ph.id})" style="border-color:${activePhase===ph.id?ph.color:'#e5e7eb'};background:${activePhase===ph.id?ph.color:'#fff'};color:${activePhase===ph.id?'#fff':'#374151'}">${ph.name}</button>
+  `).join("");
+
+  // Progress
+  const done=p.exercises.filter(e=>completed[e.id]).length;
+  const pct=Math.round(done/p.exercises.length*100);
+  document.getElementById("phase-header").innerHTML=`
+    <div class="phase-header">
+      <div>
+        <div class="phase-name" style="color:${p.color}">${p.name}</div>
+        <div class="phase-dur">${p.duration}</div>
+        <div class="phase-goal">🎯 ${p.goal}</div>
+      </div>
+      <div><div class="phase-pct" style="color:${p.color}">${pct}%</div><div class="phase-pct-label">${done}/${p.exercises.length} done today</div></div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${p.color}"></div></div>
+  `;
+
+  // Exercises
+  document.getElementById("ex-list").innerHTML=p.exercises.map(ex=>`
+    <div class="ex-card${completed[ex.id]?' done':''}" id="card-${ex.id}">
+      <div class="ex-row" onclick="toggleExp('${ex.id}')">
+        <div class="checkbox${completed[ex.id]?' checked':''}" onclick="event.stopPropagation();toggleDone('${ex.id}')">${completed[ex.id]?'✓':''}</div>
+        <div class="ex-info">
+          <div style="display:flex;align-items:center;flex-wrap:wrap">
+            <span class="ex-name${completed[ex.id]?' done':''}">${ex.name}</span>
+            <span class="badge cat-${ex.cat}">${ex.cat}</span>
+          </div>
+          <div class="ex-meta">${ex.sets} sets × ${ex.reps} &nbsp;·&nbsp; ${ex.freq}</div>
+        </div>
+        <span class="chevron">${expanded[ex.id]?'▲':'▼'}</span>
+      </div>
+      ${expanded[ex.id]?`<div class="ex-detail">
+        <p class="ex-notes">📋 ${ex.notes}</p>
+        ${ex.caution?`<div class="caution">⚠️ ${ex.caution}</div>`:''}
+      </div>`:''}
+    </div>
+  `).join("");
+
+  // Schedule
+  document.getElementById("schedule").innerHTML=`
+    <div class="section-title">📅 Weekly Schedule — Phase ${activePhase}</div>
+    ${p.schedule.map(s=>`<div class="schedule-line">${s}</div>`).join("")}
+  `;
+
+  // Criteria
+  document.getElementById("criteria").innerHTML=`
+    <div class="criteria-title">✅ Criteria to Advance to Next Phase</div>
+    <ul>${p.criteria.map(c=>`<li>${c}</li>`).join("")}</ul>
+  `;
+}
+
+function setPhase(id){activePhase=id;render()}
+function toggleDone(id){completed[id]=!completed[id];render()}
+function toggleExp(id){expanded[id]=!expanded[id];render()}
+
+render();
+</script>
+</body>
+</html>
